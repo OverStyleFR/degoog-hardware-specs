@@ -1,0 +1,115 @@
+.hwspec-card {
+  max-width: 652px;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.hwspec-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.hwspec-kind {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary, #1a73e8);
+}
+
+.hwspec-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.hwspec-name:hover {
+  text-decoration: underline;
+}
+
+.hwspec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.7rem 1rem;
+  margin: 0;
+}
+
+.hwspec-item {
+  min-width: 0;
+}
+
+.hwspec-item dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.hwspec-item dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hwspec-variants {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.hwspec-variants-title {
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.hwspec-variants ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hwspec-variants a {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.hwspec-variants a:hover {
+  background: var(--bg-hover);
+}
+
+.hwspec-foot {
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+}
+
+.hwspec-foot a {
+  color: var(--text-secondary);
+}
+
+.hwspec-note {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}

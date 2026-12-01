@@ -1,0 +1,21 @@
+<div class="hwspec-card">
+  <div class="hwspec-head">
+    <span class="hwspec-kind">{{ t:cpu-specs.labels.kind }}</span>
+    <a class="hwspec-name" href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>
+  </div>
+  <dl class="hwspec-grid">
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.cores }}</dt><dd>{{cores}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.threads }}</dt><dd>{{threads}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.l3 }}</dt><dd>{{l3}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.baseClock }}</dt><dd>{{baseClock}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.boostClock }}</dt><dd>{{boostClock}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.tdp }}</dt><dd>{{tdp}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.socket }}</dt><dd>{{socket}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.architecture }}</dt><dd>{{architecture}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.process }}</dt><dd>{{process}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.launched }}</dt><dd>{{launched}}</dd></div>
+    <div class="hwspec-item"><dt>{{ t:cpu-specs.labels.igpu }}</dt><dd>{{igpu}}</dd></div>
+  </dl>
+  {{variants}}
+  <div class="hwspec-foot"><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{sourceLabel}}</a></div>
+</div>

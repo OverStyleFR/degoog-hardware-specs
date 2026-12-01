@@ -1,0 +1,37 @@
+{
+  "cpu-specs": {
+    "name": "Specs processeur",
+    "description": "Caractéristiques principales d'un processeur depuis Wikipédia, avec une copie locale : !cpu <modèle>, et une carte au-dessus des résultats quand la recherche ressemble à un modèle de processeur.",
+    "labels": {
+      "kind": "Processeur",
+      "cores": "Cœurs",
+      "threads": "Threads",
+      "l3": "Cache L3",
+      "baseClock": "Fréquence de base",
+      "boostClock": "Fréquence turbo",
+      "tdp": "TDP",
+      "socket": "Socket",
+      "architecture": "Architecture",
+      "process": "Gravure",
+      "launched": "Sortie",
+      "igpu": "Graphiques intégrés",
+      "otherMatches": "Autres correspondances"
+    },
+    "sources": {
+      "wikipedia": "Données : Wikipédia",
+      "ark": "Données : Intel ARK",
+      "local": "Copie locale"
+    },
+    "settings": {
+      "intelArk": {
+        "label": "Utiliser Intel ARK pour les processeurs Intel",
+        "description": "Désactivé par défaut. Ne l'active que si cette instance dispose de l'autorisation écrite d'Intel."
+      }
+    },
+    "messages": {
+      "usage": "Utilisation : !cpu <modèle>, par exemple !cpu i7 13700",
+      "notFound": "Aucun processeur trouvé pour",
+      "searchOn": "Rechercher sur Wikipédia"
+    }
+  }
+}

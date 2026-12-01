@@ -1,0 +1,32 @@
+const INTEL_HEADERS = `
+<tr><th rowspan="3">Processor<br>branding</th><th rowspan="3">Model</th><th colspan="4">P-core (performance)</th><th colspan="3">E-core (efficiency)</th><th colspan="2">Integrated GPU</th><th rowspan="3">Smart Cache</th><th colspan="2">TDP</th><th rowspan="3">Release<br>date</th><th rowspan="3">MSRP</th></tr>
+<tr><th rowspan="2">Cores<br>(Threads)</th><th colspan="3">Clock rate (GHz)</th><th rowspan="2">Cores<br>(Threads)</th><th colspan="2">Clock rate (GHz)</th><th rowspan="2">Model</th><th rowspan="2">Clock (MHz)</th><th rowspan="2">Base</th><th rowspan="2">Max.<br>Turbo</th></tr>
+<tr><th>Base</th><th>Turbo</th><th>TVB</th><th>Base</th><th>Turbo</th></tr>`;
+
+export const INTEL_PAGE = `<div class="mw-parser-output">
+<h3 id="Raptor_Lake-S">Raptor Lake-S</h3>
+<table class="wikitable">${INTEL_HEADERS}
+<tr><th rowspan="3">Core i7</th><th>13700K</th><td>8 (16)</td><td>3.4</td><td>5.4</td><td>—N/a</td><td>8 (8)</td><td>2.5</td><td>4.2</td><td>UHD 770</td><td>300–1600</td><td>30 MB</td><td>125 W</td><td>253 W</td><td>October 2022</td><td>US $409</td></tr>
+<tr><th>13700F</th><td>8 (16)</td><td>2.1</td><td>5.2</td><td>—N/a</td><td>8 (8)</td><td>1.5</td><td>4.1</td><td colspan="2">—N/a</td><td>30 MB</td><td>65 W</td><td>219 W</td><td>January 2023</td><td>US $359</td></tr>
+<tr><th>13700</th><td>8 (16)</td><td>2.1</td><td>5.2</td><td>—N/a</td><td>8 (8)</td><td>1.5</td><td>4.1</td><td>UHD 770</td><td>300–1600</td><td>30 MB</td><td>65 W</td><td>219 W</td><td>January 2023</td><td>US $384</td></tr>
+</table>
+<h3 id="Alder_Lake-S">Alder Lake-S</h3>
+<table class="wikitable">${INTEL_HEADERS}
+<tr><th>Core i5</th><th>12400F</th><td>6 (12)</td><td>2.5</td><td>4.4</td><td>—N/a</td><td colspan="3">—N/a</td><td colspan="2">—N/a</td><td>18 MB</td><td>65 W</td><td>117 W</td><td>January 2022</td><td>US $192</td></tr>
+</table></div>`;
+
+export const AMD_PAGE = `<div class="mw-parser-output">
+<h2 id="Ryzen_5000_series">Ryzen 5000 series</h2>
+<h3 id="Vermeer_(5000_series,_Zen_3_based)">Vermeer (5000 series, Zen 3 based)</h3>
+<table class="wikitable">
+<tr><th colspan="2" rowspan="2">Branding and model</th><th rowspan="2">Cores<br>(threads)</th><th colspan="2">Clock rate (GHz)</th><th rowspan="2">L3 cache<br>(total)</th><th rowspan="2">TDP</th><th rowspan="2">Chiplets</th><th rowspan="2">Core<br>config</th><th rowspan="2">Thermal<br>solution</th><th rowspan="2">Release<br>date</th><th rowspan="2">MSRP</th></tr>
+<tr><th>Base</th><th>Boost</th></tr>
+<tr><th>Ryzen 9</th><th>5950X</th><td>16 (32)</td><td>3.4</td><td>4.9</td><td>64 MB</td><td>105 W</td><td>2 × CCD</td><td>2 × 8</td><td>—N/a</td><td>Nov 5, 2020</td><td>US $799</td></tr>
+</table>
+<h2 id="Ryzen_7000_series">Ryzen 7000 series</h2>
+<h3 id="Raphael_(7000_series,_Zen_4/RDNA2_based)">Raphael (7000 series, Zen 4/RDNA2 based)</h3>
+<table class="wikitable">
+<tr><th colspan="2" rowspan="2">Branding and model</th><th rowspan="2">Cores<br>(threads)</th><th colspan="2">Clock rate (GHz)</th><th rowspan="2">L3 cache<br>(total)</th><th rowspan="2">Chiplets</th><th rowspan="2">Core<br>config</th><th rowspan="2">TDP</th><th rowspan="2">Thermal<br>solution</th><th rowspan="2">Release<br>date</th><th rowspan="2">MSRP</th></tr>
+<tr><th>Base</th><th>Boost</th></tr>
+<tr><th>Ryzen 7</th><th>7800X3D</th><td>8 (16)</td><td>4.2</td><td>5.0</td><td>96 MB</td><td>1 × CCD</td><td>1 × 8</td><td>120 W</td><td>—N/a</td><td>Apr 6, 2023</td><td>US $449</td></tr>
+</table></div>`;

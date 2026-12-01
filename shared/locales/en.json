@@ -1,0 +1,37 @@
+{
+  "cpu-specs": {
+    "name": "CPU specs",
+    "description": "Main specs of a processor from Wikipedia, with a local copy: !cpu <model>, and a card above the results when the query looks like a processor model.",
+    "labels": {
+      "kind": "CPU",
+      "cores": "Cores",
+      "threads": "Threads",
+      "l3": "L3 cache",
+      "baseClock": "Base clock",
+      "boostClock": "Boost clock",
+      "tdp": "TDP",
+      "socket": "Socket",
+      "architecture": "Architecture",
+      "process": "Process",
+      "launched": "Released",
+      "igpu": "Integrated graphics",
+      "otherMatches": "Other matches"
+    },
+    "sources": {
+      "wikipedia": "Data: Wikipedia",
+      "ark": "Data: Intel ARK",
+      "local": "Local copy"
+    },
+    "settings": {
+      "intelArk": {
+        "label": "Use Intel ARK for Intel CPUs",
+        "description": "Off by default. Enable it only if this instance has Intel's written permission."
+      }
+    },
+    "messages": {
+      "usage": "Usage: !cpu <model>, for example !cpu i7 13700",
+      "notFound": "No CPU found for",
+      "searchOn": "Search on Wikipedia"
+    }
+  }
+}

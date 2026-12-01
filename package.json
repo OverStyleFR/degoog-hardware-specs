@@ -1,0 +1,35 @@
+{
+  "name": "degoog-hardware-specs",
+  "description": "Hardware spec cards for degoog: CPU specs from online sources with a local fallback, via !cpu and automatic detection",
+  "version": "1.0.0",
+  "author": "OverStyleFR",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "build-db": "node scripts/build-db.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "plugins": [
+    {
+      "path": "plugins/cpu-specs-command",
+      "name": "CPU specs (!cpu)",
+      "description": "!cpu <model> shows main processor specs from online sources, with a local fallback",
+      "version": "1.0.0",
+      "type": "command",
+      "minDegoogVersion": "1.2.0"
+    },
+    {
+      "path": "plugins/cpu-specs-slot",
+      "name": "CPU specs (automatic)",
+      "description": "Shows the same CPU specs card above the results when the query looks like a processor model",
+      "version": "1.0.0",
+      "type": "slot",
+      "minDegoogVersion": "1.2.0"
+    }
+  ],
+  "devDependencies": {
+    "cheerio": "^1.2.0"
+  }
+}
