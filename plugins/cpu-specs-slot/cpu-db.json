@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T01:20:14.199Z",
+  "generatedAt": "2026-12-01T01:26:03.790Z",
   "license": "CC BY-SA 4.0",
   "attribution": "Data from Wikipedia (https://en.wikipedia.org), see each record's url",
   "records": [
@@ -31066,7 +31066,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$12980",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-HBM (High Bandwidth Memory/Xeon Max Series)",
       "process": null
@@ -31084,7 +31084,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$11590",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-HBM (High Bandwidth Memory/Xeon Max Series)",
       "process": null
@@ -31102,7 +31102,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$9900",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-HBM (High Bandwidth Memory/Xeon Max Series)",
       "process": null
@@ -31120,7 +31120,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$8750",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-HBM (High Bandwidth Memory/Xeon Max Series)",
       "process": null
@@ -31138,7 +31138,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$7995",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-HBM (High Bandwidth Memory/Xeon Max Series)",
       "process": null
@@ -31156,7 +31156,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$17000",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31228,7 +31228,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$10710",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31336,7 +31336,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$5171",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31354,7 +31354,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$9410",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31372,7 +31372,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$9520",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31390,7 +31390,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$9359",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31426,7 +31426,7 @@
       "tdp": "330 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$7121",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31444,7 +31444,7 @@
       "tdp": "330 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$13923",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31462,7 +31462,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$7214",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31498,7 +31498,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$5945",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31516,7 +31516,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$4491",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31534,7 +31534,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$5558",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31552,7 +31552,7 @@
       "tdp": "330 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$10710",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31570,7 +31570,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$7121",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31588,7 +31588,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6540",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31606,7 +31606,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3995",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31624,7 +31624,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$4708",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31642,7 +31642,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$4234",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31714,7 +31714,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6416",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31750,7 +31750,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3157",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31768,7 +31768,7 @@
       "tdp": "225 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3583",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31786,7 +31786,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3658",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31804,7 +31804,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3622",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31822,7 +31822,7 @@
       "tdp": "225 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2878",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31840,7 +31840,7 @@
       "tdp": "205 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3141",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31858,7 +31858,7 @@
       "tdp": "205 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3351",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31876,7 +31876,7 @@
       "tdp": "205 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3273",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31894,7 +31894,7 @@
       "tdp": "195 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3070",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31912,7 +31912,7 @@
       "tdp": "195 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2607",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31930,7 +31930,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2128",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31948,7 +31948,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3200",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31966,7 +31966,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1517",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -31984,7 +31984,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2368",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32002,7 +32002,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2065",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32020,7 +32020,7 @@
       "tdp": "165 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1444",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32038,7 +32038,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2296",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32056,7 +32056,7 @@
       "tdp": "205 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1848",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32074,7 +32074,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1483",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32092,7 +32092,7 @@
       "tdp": "165 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1664",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32110,7 +32110,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$944",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32128,7 +32128,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1066",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32146,7 +32146,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1113",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32164,7 +32164,7 @@
       "tdp": "165 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1388",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32182,7 +32182,7 @@
       "tdp": "165 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1176",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32200,7 +32200,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$563",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32218,7 +32218,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$624",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32236,7 +32236,7 @@
       "tdp": "125 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$415-$425",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32254,7 +32254,7 @@
       "tdp": "125 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$415-$425",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-SP (Scalable Performance)",
       "process": null
@@ -32272,7 +32272,7 @@
       "tdp": "350 W",
       "tdpMax": "420 W",
       "socket": null,
-      "launched": "$5889",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32290,7 +32290,7 @@
       "tdp": "300 W",
       "tdpMax": "420 W",
       "socket": null,
-      "launched": "$3739",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32308,7 +32308,7 @@
       "tdp": "300 W",
       "tdpMax": "360 W",
       "socket": null,
-      "launched": "$2889",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32326,7 +32326,7 @@
       "tdp": "270 W",
       "tdpMax": "324 W",
       "socket": null,
-      "launched": "$2489",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32344,7 +32344,7 @@
       "tdp": "270 W",
       "tdpMax": "324 W",
       "socket": null,
-      "launched": "$1989",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32362,7 +32362,7 @@
       "tdp": "270 W",
       "tdpMax": "324 W",
       "socket": null,
-      "launched": "$1589",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32380,7 +32380,7 @@
       "tdp": "270 W",
       "tdpMax": "324 W",
       "socket": null,
-      "launched": "$1189",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32398,7 +32398,7 @@
       "tdp": "225 W",
       "tdpMax": "270 W",
       "socket": null,
-      "launched": "$2189",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32416,7 +32416,7 @@
       "tdp": "225 W",
       "tdpMax": "270 W",
       "socket": null,
-      "launched": "$1789",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32434,7 +32434,7 @@
       "tdp": "200 W",
       "tdpMax": "240 W",
       "socket": null,
-      "launched": "$1389",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32452,7 +32452,7 @@
       "tdp": "200 W",
       "tdpMax": "240 W",
       "socket": null,
-      "launched": "$1039",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32470,7 +32470,7 @@
       "tdp": "175 W",
       "tdpMax": "210 W",
       "socket": null,
-      "launched": "$839",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32488,7 +32488,7 @@
       "tdp": "165 W",
       "tdpMax": "198 W",
       "socket": null,
-      "launched": "$669",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32506,7 +32506,7 @@
       "tdp": "130 W",
       "tdpMax": "156 W",
       "socket": null,
-      "launched": "$529",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32524,7 +32524,7 @@
       "tdp": "120 W",
       "tdpMax": "144 W",
       "socket": null,
-      "launched": "$359",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32542,7 +32542,7 @@
       "tdp": "385 W",
       "tdpMax": "462 W",
       "socket": null,
-      "launched": "$5889",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32560,7 +32560,7 @@
       "tdp": "340 W",
       "tdpMax": "408 W",
       "socket": null,
-      "launched": "$3789",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32578,7 +32578,7 @@
       "tdp": "335 W",
       "tdpMax": "402 W",
       "socket": null,
-      "launched": "$2689",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32596,7 +32596,7 @@
       "tdp": "325 W",
       "tdpMax": "390 W",
       "socket": null,
-      "launched": "$2339",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32614,7 +32614,7 @@
       "tdp": "315 W",
       "tdpMax": "372 W",
       "socket": null,
-      "launched": "$2039",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32632,7 +32632,7 @@
       "tdp": "300 W",
       "tdpMax": "360 W",
       "socket": null,
-      "launched": "$1689",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32650,7 +32650,7 @@
       "tdp": "290 W",
       "tdpMax": "348 W",
       "socket": null,
-      "launched": "$1389",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32668,7 +32668,7 @@
       "tdp": "250 W",
       "tdpMax": "300 W",
       "socket": null,
-      "launched": "$2039",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32686,7 +32686,7 @@
       "tdp": "250 W",
       "tdpMax": "300 W",
       "socket": null,
-      "launched": "$1689",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32704,7 +32704,7 @@
       "tdp": "240 W",
       "tdpMax": "288 W",
       "socket": null,
-      "launched": "$1339",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32722,7 +32722,7 @@
       "tdp": "210 W",
       "tdpMax": "252 W",
       "socket": null,
-      "launched": "$1069",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32740,7 +32740,7 @@
       "tdp": "210 W",
       "tdpMax": "252 W",
       "socket": null,
-      "launched": "$889",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32758,7 +32758,7 @@
       "tdp": "185 W",
       "tdpMax": "222 W",
       "socket": null,
-      "launched": "$739",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32776,7 +32776,7 @@
       "tdp": "175 W",
       "tdpMax": "210 W",
       "socket": null,
-      "launched": "$609",
+      "launched": null,
       "igpu": null,
       "architecture": "Sapphire Rapids-WS",
       "process": null
@@ -32794,7 +32794,7 @@
       "tdp": "385 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$12400",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32812,7 +32812,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$11600",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32830,7 +32830,7 @@
       "tdp": "330 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$10995",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32848,7 +32848,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$7568",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32866,7 +32866,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$10710",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32884,7 +32884,7 @@
       "tdp": null,
       "tdpMax": null,
       "socket": null,
-      "launched": "?",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32902,7 +32902,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6839",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32920,7 +32920,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$9595",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32938,7 +32938,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6497",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32956,7 +32956,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$5945",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32974,7 +32974,7 @@
       "tdp": "330 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$4650",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -32992,7 +32992,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6759",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33010,7 +33010,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3720",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33028,7 +33028,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6416",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33046,7 +33046,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3157",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33064,7 +33064,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3726",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33082,7 +33082,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3875",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33100,7 +33100,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3622",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33118,7 +33118,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2878",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33136,7 +33136,7 @@
       "tdp": "225 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3141",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33154,7 +33154,7 @@
       "tdp": "205 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3875",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33172,7 +33172,7 @@
       "tdp": "195 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2816",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33190,7 +33190,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2128",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33208,7 +33208,7 @@
       "tdp": "195 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1517",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33226,7 +33226,7 @@
       "tdp": "205 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1640",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33244,7 +33244,7 @@
       "tdp": "165 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1099",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33262,7 +33262,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1230",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33280,7 +33280,7 @@
       "tdp": "185 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1295",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33298,7 +33298,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$780",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33316,7 +33316,7 @@
       "tdp": "115 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$624",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33334,7 +33334,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$563",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33352,7 +33352,7 @@
       "tdp": "125 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$563",
+      "launched": null,
       "igpu": null,
       "architecture": "Emerald Rapids-SP (Scalable Performance)",
       "process": null
@@ -33496,7 +33496,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$19,000",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33514,7 +33514,7 @@
       "tdp": "330 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$16,000",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33532,7 +33532,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6,540",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33550,7 +33550,7 @@
       "tdp": "210 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2,478",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33568,7 +33568,7 @@
       "tdp": "210 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3,622",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33586,7 +33586,7 @@
       "tdp": "165 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2,816",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33604,7 +33604,7 @@
       "tdp": "330 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$7,803",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33640,7 +33640,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$4,650",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33658,7 +33658,7 @@
       "tdp": "225 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2,234",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33676,7 +33676,7 @@
       "tdp": "210 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1,295",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33694,7 +33694,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$740",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33712,7 +33712,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$563",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33730,7 +33730,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$10,400",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33766,7 +33766,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$9,595",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33784,7 +33784,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$12,350",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33802,7 +33802,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6,497",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33820,7 +33820,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$5,250",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33838,7 +33838,7 @@
       "tdp": "270 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$4,995",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33856,7 +33856,7 @@
       "tdp": "205 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3,351",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33874,7 +33874,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$5,295",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33892,7 +33892,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$3,726",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33910,7 +33910,7 @@
       "tdp": "250 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2,872",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33928,7 +33928,7 @@
       "tdp": "190 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1,195",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33946,7 +33946,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$765",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -33964,7 +33964,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$8,960",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -34000,7 +34000,7 @@
       "tdp": "350 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$6,570",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -34018,7 +34018,7 @@
       "tdp": "300 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$4,421",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -34036,7 +34036,7 @@
       "tdp": "245 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$2,700",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -34054,7 +34054,7 @@
       "tdp": "225 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$1,250",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null
@@ -34072,7 +34072,7 @@
       "tdp": "150 W",
       "tdpMax": null,
       "socket": null,
-      "launched": "$815",
+      "launched": null,
       "igpu": null,
       "architecture": "Granite Rapids-SP",
       "process": null

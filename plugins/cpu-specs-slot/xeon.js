@@ -103,7 +103,10 @@ const columnsOf = (labels) => {
     tdp: firstIndex(labels, (label) => /^tdp$|tdp.*base|processor base power/.test(label)),
     tdpMax: firstIndex(labels, (label) => /tdp.*turbo|maximum turbo power/.test(label)),
     socket: firstIndex(labels, (label) => /socket/.test(label)),
-    release: firstIndex(labels, (label) => /release|launch date/.test(label)),
+    release: firstIndex(
+      labels,
+      (label) => /release date|launch date|^release$/.test(label) && !/msrp|price/.test(label),
+    ),
     igpu: firstIndex(labels, (label) => /gpu model|integrated gpu/.test(label)),
   };
 };

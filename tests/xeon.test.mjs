@@ -91,6 +91,7 @@ test("uses the Xeon group heading for a bare scalable model", () => {
   assert.equal(cpu.tdpMax, "420 W");
   assert.equal(cpu.architecture, "Sapphire Rapids-WS");
   assert.equal(cpu.process, null);
+  assert.equal(cpu.launched, null);
 });
 
 test("prefers the duplicate record with more known fields", () => {
