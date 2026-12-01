@@ -2,8 +2,10 @@ import { createCache } from "./cache.js";
 import { loadLocalDb } from "./local-db.js";
 import { lookupCpu } from "./lookup.js";
 import { renderFound, renderNotFound, renderUsage } from "./cpu-render.js";
+import { withInlineStyle } from "./card.js";
 
 let template = "";
+let style = "";
 let official = false;
 const cache = (globalThis.hwSpecsCache ??= createCache());
 const inflight = (globalThis.hwSpecsInflight ??= new Map());
@@ -21,27 +23,30 @@ const settingsSchema = [
 
 export default {
   isClientExposed: false,
+  supportsNojs: true,
   name: "CPU specs",
   description: "Main specs of a processor (Wikipedia, with a local copy): !cpu <model>",
   trigger: "cpu",
   aliases: ["processor"],
   settingsSchema,
 
-  init(ctx) {
+  async init(ctx) {
     template = ctx.template;
+    style = await ctx.readFile("style.css").catch(() => "");
   },
 
   configure(settings) {
     official = settings?.intelArk === true || settings?.intelArk === "true";
   },
 
-  async execute(args) {
+  async execute(args, context) {
     const query = args.trim();
-    if (!query) return { title: "CPU specs", html: renderUsage() };
+    const html = (value) => (context?.nojs ? withInlineStyle(value, style) : value);
+    if (!query) return { title: "CPU specs", html: html(renderUsage()) };
     const result = await lookupCpu(query, { doFetch: fetch, cache, inflight, localDb, official });
     if (result.status === "found") {
-      return { title: result.cpu.name, html: renderFound(result, template) };
+      return { title: result.cpu.name, html: html(renderFound(result, template)) };
     }
-    return { title: "CPU specs", html: renderNotFound(query) };
+    return { title: "CPU specs", html: html(renderNotFound(query)) };
   },
 };

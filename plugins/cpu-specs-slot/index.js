@@ -3,8 +3,10 @@ import { loadLocalDb } from "./local-db.js";
 import { lookupCpu } from "./lookup.js";
 import { renderFound } from "./cpu-render.js";
 import { looksLikeCpu } from "./query.js";
+import { withInlineStyle } from "./card.js";
 
 let template = "";
+let style = "";
 let official = false;
 const cache = (globalThis.hwSpecsCache ??= createCache());
 const inflight = (globalThis.hwSpecsInflight ??= new Map());
@@ -24,11 +26,13 @@ export const slot = {
   name: "CPU specs",
   description: "Shows the main specs of a processor above the results when the query looks like a processor model.",
   position: "above-results",
+  supportsNojs: true,
   timeoutMs: 30000,
   settingsSchema,
 
-  init(ctx) {
+  async init(ctx) {
     template = ctx.template;
+    style = await ctx.readFile("style.css").catch(() => "");
   },
 
   configure(settings) {
@@ -40,9 +44,10 @@ export const slot = {
     return !text.startsWith("!") && looksLikeCpu(text);
   },
 
-  async execute(query) {
+  async execute(query, context) {
     const result = await lookupCpu(query.trim(), { doFetch: fetch, cache, inflight, localDb, official });
-    return { html: result.status === "found" ? renderFound(result, template) : "" };
+    const html = result.status === "found" ? renderFound(result, template) : "";
+    return { html: context?.nojs ? withInlineStyle(html, style) : html };
   },
 };
 

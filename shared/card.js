@@ -54,6 +54,9 @@ export const buildCard = (template, cpu, variants = []) => {
   return fill(template, values);
 };
 
+export const withInlineStyle = (html, css) =>
+  css ? `<style>${String(css).replace(/<\/style/gi, "<\\/style")}</style>${html}` : html;
+
 export const buildNote = ({ message, query = "", searchUrl = "" }) => {
   const subject = query ? ` <strong>${esc(query)}</strong>` : "";
   const link = searchUrl
