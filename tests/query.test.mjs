@@ -55,10 +55,34 @@ test("detects processor queries for the automatic card", () => {
     "intel 2024",
     "12345",
     "windows 10",
-    "13700",
     "5950",
   ];
   for (const query of otherQueries) assert.equal(looksLikeCpu(query), false, query);
+});
+
+test("detects a bare modern Intel model number", () => {
+  const bareModels = [
+    "13700",
+    "12700",
+    "14700",
+    "14900",
+    "12400",
+    "13600",
+    "10700",
+  ];
+  for (const query of bareModels) assert.ok(looksLikeCpu(query), query);
+
+  const numericNonCpus = [
+    "12345",
+    "12000",
+    "13000",
+    "14999",
+    "15000",
+    "2024",
+    "1234",
+    "99999",
+  ];
+  for (const query of numericNonCpus) assert.equal(looksLikeCpu(query), false, query);
 });
 
 test("ranks Xeon product lines and revisions precisely", () => {

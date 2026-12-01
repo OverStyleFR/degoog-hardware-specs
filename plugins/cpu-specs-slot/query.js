@@ -1,7 +1,7 @@
 const FAMILY_RE = /^(i[3579]|ultra|ryzen|xeon|pentium|celeron|athlon|threadripper)$/;
 const MODEL_RE = /^[a-z]?\d{3,5}[a-z0-9]{0,4}\+?$/;
 const MODEL_SUFFIX_RE = /^(k|kf|f|x|3d|x3d|t)$/;
-const MODEL_ONLY_RE = /^(?:1[0-4]\d{3}(?:kf?|f)|[3-9]\d{3}x(?:3d)?|\d{3}k)$/;
+const MODEL_ONLY_RE = /^(?:1[0-4]\d{3}(?:kf?|f)|1[0-4][1-9]00|[3-9]\d{3}x(?:3d)?|\d{3}k)$/;
 const VENDOR_MODEL_RE = /^(?:1[0-4]\d{3}|[3-9]\d{3}x?(?:3d)?)$/;
 const VENDOR_RE = /\b(?:intel|amd)\b/i;
 
