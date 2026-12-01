@@ -4,6 +4,7 @@
     "description": "Main specs of a processor from Wikipedia, with a local copy: !cpu <model>, and a card above the results when the query looks like a processor model.",
     "labels": {
       "kind": "CPU",
+      "region": "CPU specifications",
       "cores": "Cores",
       "threads": "Threads",
       "l3": "L3 cache",

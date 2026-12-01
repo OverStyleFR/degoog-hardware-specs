@@ -5,6 +5,28 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-01
+
+### Added
+
+- Intel Core mobile coverage: **535 models** including U, P, H, HX and Core Ultra mobile SKUs.
+- A deterministic/minified database pipeline with `npm run validate-db`, strict structural and numeric checks, and idempotent synchronization reporting.
+- Plugin contract tests and additional no-JS robustness checks.
+
+### Changed
+
+- Local database grows to **2,553 processors** and is sorted/minified for a smaller deployment.
+- Query ranking caches parsed candidate names, reducing repeated work over the full local database.
+- Cards use semantic accessible markup and omit unavailable fields instead of displaying empty dashes.
+- Local DB loading is lazy; caches are bounded and stale entries are cleaned up.
+
+### Fixed
+
+- Xeon group headings and ratio lists are no longer treated as CPU records.
+- Implausible Xeon clock values are discarded; Xeon E5-2690 v4 no longer reports a false 6.0 GHz boost.
+- Intel ARK links are accepted by the card URL policy.
+- Plugin execution errors no longer propagate into Degoog search pages.
+
 ## [1.2.0] - 2026-12-01
 
 ### Added

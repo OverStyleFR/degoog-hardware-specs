@@ -40,13 +40,23 @@ test("renders the card with the hybrid core count and the variants", () => {
   assert.ok(html.includes("{{ t:cpu-specs.labels.kind }}"));
 });
 
-test("shows a dash for a missing field", () => {
+test("omits a missing field instead of showing a dash", () => {
   const html = renderFound(
     { status: "found", source: "wikipedia", cpu: { ...CPU, igpu: null }, others: [] },
     TEMPLATE,
   );
-  assert.ok(html.includes("<dd>—</dd>"));
+  assert.ok(!html.includes("labels.igpu"));
+  assert.ok(!html.includes("<dd>—</dd>"));
   assert.ok(!html.includes("hwspec-variants"));
+});
+
+test("keeps zero-valued fields instead of treating them as missing", () => {
+  const html = renderFound(
+    { status: "found", source: "wikipedia", cpu: { ...CPU, cores: 0, igpu: "" }, others: [] },
+    TEMPLATE,
+  );
+  assert.ok(html.includes("<dd>0</dd>"));
+  assert.ok(!html.includes("labels.igpu"));
 });
 
 test("labels an online result with its source", () => {
@@ -66,6 +76,15 @@ test("labels a local result as a local copy with its date", () => {
     TEMPLATE,
   );
   assert.ok(html.includes("{{ t:cpu-specs.sources.local }} · 2026-12-01"));
+});
+
+test("falls back to a safe source label for unknown source metadata", () => {
+  const html = renderFound(
+    { status: "found", source: 'evil}}<script>', cpu: CPU, others: [] },
+    TEMPLATE,
+  );
+  assert.ok(html.includes("{{ t:cpu-specs.sources.wikipedia }}"));
+  assert.ok(!html.includes("evil"));
 });
 
 test("escapes the query in the not-found card", () => {

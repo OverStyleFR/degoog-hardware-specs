@@ -67,7 +67,7 @@ const labelsOf = (headers) => {
       const cell = row[column];
       if (cell && !seen.has(cell)) {
         seen.add(cell);
-        parts.push(cell.text);
+        parts.push(clean(cell.text));
       }
     }
     return parts.join(" ").toLowerCase();
@@ -140,34 +140,70 @@ const makeName = ({ model, branding, group }) => {
   if (/xeon/i.test(branding)) {
     return /(?:e|w|d)$/i.test(branding) ? `${branding}-${model}` : `${branding} ${model}`;
   }
-  if (/xeon/i.test(group)) {
-    const xeonFamily = clean(
-      group
-        .replace(/^.*?\b(Xeon\s+(?:Bronze|Silver|Gold|Platinum|Max|W(?:-\d+)?|E(?:-\d+)?|D(?:-\d+)?)).*$/i, "$1")
-        .replace(/\([^)]*\)/g, ""),
+  const normalizedGroup = clean(group);
+  if (/xeon/i.test(normalizedGroup)) {
+    const familyMatch = normalizedGroup.match(
+      /\b(Xeon\s+(?:Bronze|Silver|Gold|Platinum|Max|W(?:-\d+)?|E(?:-\d+)?|D(?:-\d+)?))\b/i,
     );
-    if (/^xeon\b/i.test(xeonFamily)) {
+    if (familyMatch) {
+      const xeonFamily = clean(familyMatch[1]);
       return /^[ewd]\d/i.test(model) ? `Xeon ${model}` : `${xeonFamily} ${model}`;
     }
-    return /^[ewd]\d/i.test(model) ? `Xeon ${model}` : `${group} ${model}`;
+    if (/\bxeon\b/i.test(normalizedGroup)) return `Xeon ${model}`;
+    return /^[ewd]\d/i.test(model) ? `Xeon ${model}` : `${normalizedGroup} ${model}`;
   }
   return null;
 };
 
-const validName = (name) => name && /\bxeon\b/i.test(name) && !/^(xeon|xeon processors?)$/i.test(name);
+const validName = (name) =>
+  name &&
+  /\bxeon\b/i.test(name) &&
+  !/^(xeon|xeon processors?)$/i.test(name) &&
+  !/\b(?:uniprocessor|p-core|e-core|socket|skus?|standard power)\b/i.test(name);
+
+const plausibleClock = (raw) => {
+  const value = clean(raw);
+  // Turbo tables sometimes contain per-core ratios (for example 6/6/7/9),
+  // which parseGHz must not mistake for a 6 GHz clock.
+  if (!value || /[\/–—]/.test(value)) return null;
+  const clock = parseGHz(value);
+  const number = clock ? Number.parseFloat(clock) : NaN;
+  return Number.isFinite(number) && number > 0 && number <= 8 ? clock : null;
+};
+
+const plausibleCoreData = (coreData) =>
+  coreData &&
+  coreData.cores > 0 &&
+  coreData.cores <= 512 &&
+  (coreData.threads === null ||
+    (coreData.threads >= coreData.cores && coreData.threads <= coreData.cores * 4))
+    ? coreData
+    : null;
+
+const plausibleWatts = (raw) => {
+  const value = parseWatts(raw);
+  const number = value ? Number.parseFloat(value) : NaN;
+  return Number.isFinite(number) && number > 0 && number <= 1000 ? value : null;
+};
 
 const recordOf = (row, columns, source, section, details, group) => {
   const model = clean(text(row, columns.model));
   const branding = clean(text(row, columns.branding)) || source.branding || "";
-  const name = makeName({ model, branding, group });
+  const name = makeName({ model, branding, group })?.replace(/[()]/g, "");
   if (!validName(name) || isMissing(model)) return null;
-  const coreData = parseCoresThreads(text(row, columns.coresThreads >= 0 ? columns.coresThreads : columns.cores));
+  const coreData = plausibleCoreData(
+    parseCoresThreads(text(row, columns.coresThreads >= 0 ? columns.coresThreads : columns.cores)),
+  );
   const released = text(row, columns.release);
   const gpu = text(row, columns.igpu);
-  const baseClock = parseGHz(text(row, columns.base));
-  const boostClock = parseGHz(text(row, columns.boost));
+  const baseClock = plausibleClock(text(row, columns.base));
+  const parsedBoost = plausibleClock(text(row, columns.boost));
+  const boostClock =
+    parsedBoost && (!baseClock || Number.parseFloat(parsedBoost) >= Number.parseFloat(baseClock))
+      ? parsedBoost
+      : null;
   const l3 = parseCache(text(row, columns.l3));
-  const tdp = parseWatts(text(row, columns.tdp));
+  const tdp = plausibleWatts(text(row, columns.tdp));
   if (!coreData && !baseClock && !boostClock && !l3 && !tdp) return null;
   return {
     name: `Intel ${name.replace(/^Intel\s+/i, "")}`,
@@ -180,7 +216,7 @@ const recordOf = (row, columns, source, section, details, group) => {
     boostClock,
     l3,
     tdp,
-    tdpMax: parseWatts(text(row, columns.tdpMax)),
+     tdpMax: plausibleWatts(text(row, columns.tdpMax)),
     socket: isMissing(text(row, columns.socket)) ? null : clean(text(row, columns.socket)),
     launched: isMissing(released) ? null : clean(released),
     igpu: isMissing(gpu) ? null : clean(gpu),
@@ -229,10 +265,12 @@ export const parseXeonPage = (html, source) => {
     let tableGroup = group;
     for (const row of grid.slice(headers.length)) {
       const nonEmpty = [...new Set(row.map((cell) => cell?.text ?? "").filter(Boolean))];
-      if (nonEmpty.length === 1 && /xeon/i.test(nonEmpty[0])) {
-        tableGroup = nonEmpty[0];
-        continue;
-      }
+       // Wikipedia uses repeated-cell rows as visual group labels ("Quad
+       // Core", "Xeon Gold", ...). They are not processor records.
+       if (nonEmpty.length === 1) {
+         tableGroup = nonEmpty[0];
+         continue;
+       }
       const candidate = recordOf(row, columns, source, section, details, tableGroup);
       if (candidate) {
         records.push(candidate);

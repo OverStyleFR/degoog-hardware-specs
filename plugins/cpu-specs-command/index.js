@@ -7,6 +7,7 @@ import { withInlineStyle } from "./card.js";
 let template = "";
 let style = "";
 let official = false;
+const MAX_QUERY_LENGTH = 200;
 const cache = (globalThis.hwSpecsCache ??= createCache());
 const inflight = (globalThis.hwSpecsInflight ??= new Map());
 const localDb = (globalThis.hwSpecsLocalDb ??= loadLocalDb(new URL("./cpu-db.json", import.meta.url)));
@@ -40,13 +41,28 @@ export default {
   },
 
   async execute(args, context) {
-    const query = args.trim();
-    const html = (value) => (context?.nojs ? withInlineStyle(value, style) : value);
-    if (!query) return { title: "CPU specs", html: html(renderUsage()) };
-    const result = await lookupCpu(query, { doFetch: fetch, cache, inflight, localDb, official });
-    if (result.status === "found") {
-      return { title: result.cpu.name, html: html(renderFound(result, template)) };
+    try {
+      const query = String(args ?? "").trim();
+      const html = (value) => (context?.nojs ? withInlineStyle(value, style) : value);
+      if (!query) return { title: "CPU specs", html: html(renderUsage()) };
+      if (query.length > MAX_QUERY_LENGTH) {
+        return { title: "CPU specs", html: html(renderNotFound(query)) };
+      }
+      const result = await lookupCpu(query, {
+        doFetch: fetch,
+        cache,
+        inflight,
+        localDb,
+        official,
+      });
+      if (result.status === "found") {
+        return { title: result.cpu.name, html: html(renderFound(result, template)) };
+      }
+      return { title: "CPU specs", html: html(renderNotFound(query)) };
+    } catch {
+      // The command should still produce a valid result if an upstream or
+      // renderer unexpectedly throws; the host will not need to handle it.
+      return { title: "CPU specs", html: "" };
     }
-    return { title: "CPU specs", html: html(renderNotFound(query)) };
   },
 };

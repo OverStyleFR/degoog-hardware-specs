@@ -2,7 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createCache } from "../shared/cache.js";
 import { lookupWikipediaCpu, parseCpuPage, sourceFor, SOURCES } from "../shared/wikipedia-cpu.js";
-import { AMD_MOBILE_PAGE, AMD_PAGE, INTEL_PAGE } from "./fixtures.mjs";
+import {
+  AMD_MOBILE_PAGE,
+  AMD_PAGE,
+  INTEL_MOBILE_PAGE,
+  INTEL_PAGE,
+} from "./fixtures.mjs";
 
 const fakeFetch = (text) => {
   const calls = [];
@@ -53,6 +58,24 @@ test("a non-hybrid Intel row uses the single P clocks", () => {
   assert.equal(cpu.igpu, null);
   assert.equal(cpu.architecture, "Alder Lake");
   assert.equal(cpu.process, null);
+});
+
+test("reads Intel mobile Core and Core Ultra SKU tables", () => {
+  const records = parseCpuPage(INTEL_MOBILE_PAGE, SOURCES.intelMobile);
+  const p = byName(records, "Intel Core i7-1360P");
+  assert.equal(p.cores, 12);
+  assert.equal(p.threads, 16);
+  assert.equal(p.baseClock, "2.2 GHz (P) / 1.6 GHz (E)");
+  assert.equal(p.tdp, "28 W");
+  assert.equal(p.architecture, null);
+
+  const hx = byName(records, "Intel Core i9-13980HX");
+  assert.equal(hx.boostClock, "5.6 GHz (P) / 4.0 GHz (E)");
+  assert.equal(hx.l3, "36 MB");
+
+  const ultra = byName(records, "Intel Core Ultra 7-155H");
+  assert.equal(ultra.cores, 14);
+  assert.equal(ultra.igpu, "Intel Arc (8 Xe-cores)");
 });
 
 test("reads AMD rows with their own column order in each series", () => {
@@ -131,10 +154,29 @@ test("routes queries to the right list page", () => {
   assert.equal(sourceFor("i7 13700"), SOURCES.intel);
   assert.equal(sourceFor("Intel Core i7-13700K"), SOURCES.intel);
   assert.equal(sourceFor("13700K"), SOURCES.intel);
+  assert.equal(sourceFor("i7 1360P"), SOURCES.intelMobile);
+  assert.equal(sourceFor("i9-13980HX"), SOURCES.intelMobile);
+  assert.equal(sourceFor("Core Ultra 7 155H"), SOURCES.intelMobile);
   assert.equal(sourceFor("Ryzen 7 7800X3D"), SOURCES.amd);
   assert.equal(sourceFor("7800X3D"), SOURCES.amd);
   assert.equal(sourceFor("iphone 13"), null);
   assert.equal(sourceFor("ryzen"), null);
+});
+
+test("looks up Intel mobile SKUs through the mobile page", async () => {
+  const { doFetch, calls } = fakeFetch(INTEL_MOBILE_PAGE);
+  const cache = createCache();
+  const inflight = new Map();
+  for (const [query, name] of [
+    ["i7 1360P", "Intel Core i7-1360P"],
+    ["i9-13980HX", "Intel Core i9-13980HX"],
+    ["Core Ultra 7 155H", "Intel Core Ultra 7-155H"],
+  ]) {
+    const result = await lookupWikipediaCpu(query, { doFetch, cache, inflight });
+    assert.equal(result.status, "found");
+    assert.equal(result.cpu.name, name);
+  }
+  assert.equal(calls.length, 1);
 });
 
 test("finds the plain model first and lists its variants", async () => {

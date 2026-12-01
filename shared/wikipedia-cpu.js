@@ -16,6 +16,12 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const SOURCES = {
   intel: { vendor: "intel", brand: "Intel", title: "List of Intel Core desktop processors" },
+  intelMobile: {
+    vendor: "intel",
+    brand: "Intel",
+    title: "List of Intel Core mobile processors",
+    mobile: true,
+  },
   amd: { vendor: "amd", brand: "AMD", title: "List of AMD Ryzen processors" },
 };
 
@@ -35,6 +41,7 @@ const AMD_SERIES = {
 const NO_DETAILS = { architecture: null, socket: null, process: null };
 
 const MOBILE_SECTION = "Mobile_processors";
+const MOBILE_INTEL_MODEL = /(?:u|p|h|hx|hk)$/i;
 
 // AMD mobile tables name their architecture in the section heading
 // (for example "Cezanne and Barceló (Zen 3/GCN5 based)"), while one
@@ -60,12 +67,16 @@ export const sourceFor = (query) => {
   const { family, model } = parseCpuName(query);
   if (model === null) return null;
   if (family !== null) {
-    if (/^(i[3579]|ultra)\b/.test(family)) return SOURCES.intel;
+    if (/^(i[3579]|ultra)\b/.test(family)) {
+      return MOBILE_INTEL_MODEL.test(model) ? SOURCES.intelMobile : SOURCES.intel;
+    }
     if (/^ryzen\b/.test(family)) return SOURCES.amd;
     if (family === "xeon") return null;
     return null;
   }
-  if (/^1[0-4]\d{3}/.test(model)) return SOURCES.intel;
+  if (/^1[0-4]\d{3}/.test(model)) {
+    return MOBILE_INTEL_MODEL.test(model) ? SOURCES.intelMobile : SOURCES.intel;
+  }
   if (/^[3-9]\d{3}x/.test(model)) return SOURCES.amd;
   return null;
 };
@@ -148,7 +159,7 @@ const sectionIdOf = ($, element) =>
 const skuRecord = (row, columns, source, section, mobile = false) => {
   const text = (index) => (index >= 0 && row[index] ? row[index].text : "");
   const branding = text(0);
-  const model = text(columns.model).replace(/\s+/g, "");
+  const model = text(columns.model).replace(/\s+/g, "").replace(/[()]/g, "");
   if (!model || isMissing(model) || !isBrandingOf(source, branding)) return null;
   // Mobile tables fold the PRO variant into the model cell ("(PRO) 7730U").
   // Keep a space so the record name parses back into family + model.
@@ -162,7 +173,9 @@ const skuRecord = (row, columns, source, section, mobile = false) => {
   const clock = (index) => (index >= 0 ? parseGHz(text(index)) : null);
   const details =
     source.vendor === "intel"
-      ? (INTEL_GENERATIONS[Math.floor((parseInteger(model) ?? 0) / 1000)] ?? NO_DETAILS)
+      ? source.mobile
+        ? NO_DETAILS
+        : (INTEL_GENERATIONS[Math.floor((parseInteger(model) ?? 0) / 1000)] ?? NO_DETAILS)
       : amdDetails(model, section, mobile);
   const launched = text(columns.release);
   const igpu = text(columns.igpu);
@@ -209,7 +222,7 @@ export const parseCpuPage = (html, source) => {
     if (headers.length === 0) return;
     const columns = columnsOf(labelsOf(headers));
     if (!isSkuTable(columns)) return;
-    const mobile = source.vendor === "amd" && topSection === MOBILE_SECTION;
+    const mobile = source.mobile || (source.vendor === "amd" && topSection === MOBILE_SECTION);
     for (const row of grid.slice(headers.length)) {
       const record = skuRecord(row, columns, source, section, mobile);
       if (record) records.push(record);

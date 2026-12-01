@@ -1,9 +1,10 @@
 {
   "cpu-specs": {
     "name": "Specs processeur",
-    "description": "Caractéristiques principales d'un processeur depuis Wikipédia, avec une copie locale : !cpu <modèle>, et une carte au-dessus des résultats quand la recherche ressemble à un modèle de processeur.",
+    "description": "Caractéristiques principales d'un processeur depuis Wikipédia, avec une copie locale\u00a0: !cpu <modèle>, et une carte au-dessus des résultats quand la recherche ressemble à un modèle de processeur.",
     "labels": {
       "kind": "Processeur",
+      "region": "Caractéristiques du processeur",
       "cores": "Cœurs",
       "threads": "Threads",
       "l3": "Cache L3",
@@ -18,8 +19,8 @@
       "otherMatches": "Autres correspondances"
     },
     "sources": {
-      "wikipedia": "Données : Wikipédia",
-      "ark": "Données : Intel ARK",
+      "wikipedia": "Données\u00a0: Wikipédia",
+      "ark": "Données\u00a0: Intel ARK",
       "local": "Copie locale"
     },
     "settings": {
@@ -29,7 +30,7 @@
       }
     },
     "messages": {
-      "usage": "Utilisation : !cpu <modèle>, par exemple !cpu i7 13700",
+      "usage": "Utilisation\u00a0: !cpu <modèle>, par exemple !cpu i7 13700",
       "notFound": "Aucun processeur trouvé pour",
       "searchOn": "Rechercher sur Wikipédia"
     }

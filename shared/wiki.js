@@ -1,4 +1,5 @@
 const API = "https://en.wikipedia.org/w/api.php";
+const FETCH_TIMEOUT_MS = 8000;
 
 export const WIKI_USER_AGENT =
   "degoog-hardware-specs/1.0 (https://github.com/OverStyleFR/degoog-hardware-specs)";
@@ -14,9 +15,16 @@ export const renderedPageUrl = (title) =>
 export const fetchRenderedPage = async (title, doFetch = fetch) => {
   const res = await doFetch(renderedPageUrl(title), {
     headers: { "User-Agent": WIKI_USER_AGENT, Accept: "application/json" },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Wikipedia HTTP ${res.status} for ${title}`);
-  const data = await res.json();
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    throw new Error(`Wikipedia: invalid JSON for ${title}`);
+  }
+  if (data?.error) throw new Error(`Wikipedia API error for ${title}`);
   if (!data?.parse?.text) throw new Error(`Wikipedia: no content for ${title}`);
   return data.parse.text;
 };

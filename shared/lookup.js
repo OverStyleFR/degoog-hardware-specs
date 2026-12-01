@@ -31,8 +31,9 @@ const fromArk = async (query, options) => {
 
 const settleWithin = (promise, ms) =>
   new Promise((resolve) => {
-    const timer = setTimeout(() => resolve({ status: "error" }), ms);
-    promise.then(
+    const timeout = Number.isFinite(ms) ? Math.max(0, ms) : DEFAULT_ONLINE_TIMEOUT_MS;
+    const timer = setTimeout(() => resolve({ status: "error" }), timeout);
+    Promise.resolve(promise).then(
       (result) => {
         clearTimeout(timer);
         resolve(result);
@@ -50,7 +51,10 @@ export const lookupCpu = async (
 ) => {
   const online = official ? [fromArk, lookupWikipediaCpu] : [lookupWikipediaCpu];
   for (const lookup of online) {
-    const result = await settleWithin(lookup(query, options), onlineTimeoutMs);
+    const result = await settleWithin(
+      Promise.resolve().then(() => lookup(query, options)),
+      onlineTimeoutMs,
+    );
     if (result.status === "found") return result;
   }
   return lookupLocalCpu(query, localDb);

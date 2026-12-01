@@ -11,6 +11,7 @@ let official = false;
 const cache = (globalThis.hwSpecsCache ??= createCache());
 const inflight = (globalThis.hwSpecsInflight ??= new Map());
 const localDb = (globalThis.hwSpecsLocalDb ??= loadLocalDb(new URL("./cpu-db.json", import.meta.url)));
+const MAX_QUERY_LENGTH = 200;
 
 const settingsSchema = [
   {
@@ -40,14 +41,31 @@ export const slot = {
   },
 
   trigger(query) {
-    const text = query.trim();
-    return !text.startsWith("!") && looksLikeCpu(text);
+    const text = String(query ?? "").trim();
+    return (
+      text.length > 0 &&
+      text.length <= MAX_QUERY_LENGTH &&
+      !text.startsWith("!") &&
+      looksLikeCpu(text)
+    );
   },
 
   async execute(query, context) {
-    const result = await lookupCpu(query.trim(), { doFetch: fetch, cache, inflight, localDb, official });
-    const html = result.status === "found" ? renderFound(result, template) : "";
-    return { html: context?.nojs ? withInlineStyle(html, style) : html };
+    try {
+      const text = String(query ?? "").trim();
+      if (!text) return { html: "" };
+      const result = await lookupCpu(text, {
+        doFetch: fetch,
+        cache,
+        inflight,
+        localDb,
+        official,
+      });
+      const html = result.status === "found" ? renderFound(result, template) : "";
+      return { html: context?.nojs ? withInlineStyle(html, style) : html };
+    } catch {
+      return { html: "" };
+    }
   },
 };
 

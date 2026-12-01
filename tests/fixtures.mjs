@@ -15,6 +15,23 @@ export const INTEL_PAGE = `<div class="mw-parser-output">
 <tr><th>Core i5</th><th>12400F</th><td>6 (12)</td><td>2.5</td><td>4.4</td><td>—N/a</td><td colspan="3">—N/a</td><td colspan="2">—N/a</td><td>18 MB</td><td>65 W</td><td>117 W</td><td>January 2022</td><td>US $192</td></tr>
 </table></div>`;
 
+const INTEL_MOBILE_HEADERS = `
+<tr><th>Processor branding</th><th>Model</th><th>P-core (performance)<br>Cores (Threads)</th><th>P-core (performance)<br>Clock rate (GHz) Base</th><th>P-core (performance)<br>Clock rate (GHz) Turbo</th><th>E-core (efficiency)<br>Cores (Threads)</th><th>E-core (efficiency)<br>Clock rate (GHz) Base</th><th>E-core (efficiency)<br>Clock rate (GHz) Turbo</th><th>Integrated GPU Model</th><th>Smart Cache</th><th>TDP Base</th><th>TDP Max. Turbo</th><th>Release date</th></tr>`;
+
+export const INTEL_MOBILE_PAGE = `<div class="mw-parser-output">
+<h3 id="Raptor_Lake-P">Raptor Lake-P</h3>
+<table class="wikitable">${INTEL_MOBILE_HEADERS}
+<tr><th>Core i7</th><th>1360P</th><td>4 (8)</td><td>2.2</td><td>5.0</td><td>8 (8)</td><td>1.6</td><td>3.7</td><td>Iris Xe (96 EU)</td><td>18 MB</td><td>28 W</td><td>64 W</td><td>January 2023</td></tr>
+</table>
+<h3 id="Raptor_Lake-HX">Raptor Lake-HX</h3>
+<table class="wikitable">${INTEL_MOBILE_HEADERS}
+<tr><th>Core i9</th><th>13980HX</th><td>8 (16)</td><td>2.2</td><td>5.6</td><td>16 (16)</td><td>1.6</td><td>4.0</td><td>UHD Graphics (32 EU)</td><td>36 MB</td><td>55 W</td><td>157 W</td><td>January 2023</td></tr>
+</table>
+<h3 id="Meteor_Lake-H">Meteor Lake-H</h3>
+<table class="wikitable">${INTEL_MOBILE_HEADERS}
+<tr><th>Core Ultra 7</th><th>155H</th><td>6 (12)</td><td>1.4</td><td>4.8</td><td>8 (8)</td><td>0.9</td><td>3.8</td><td>Intel Arc (8 Xe-cores)</td><td>24 MB</td><td>28 W</td><td>115 W</td><td>December 2023</td></tr>
+</table></div>`;
+
 export const AMD_PAGE = `<div class="mw-parser-output">
 <h2 id="Ryzen_5000_series">Ryzen 5000 series</h2>
 <h3 id="Vermeer_(5000_series,_Zen_3_based)">Vermeer (5000 series, Zen 3 based)</h3>

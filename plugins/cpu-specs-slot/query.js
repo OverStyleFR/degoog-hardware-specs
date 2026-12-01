@@ -71,11 +71,24 @@ const familyMatches = (wantedFamily, candidateFamily) =>
   wantedFamily === candidateFamily ||
   (wantedFamily === "ryzen" && RYZEN_SUBFAMILY_RE.test(candidateFamily));
 
+// Cache by the name value rather than record identity: records are reused by
+// the local DB, but a changed name must never retain a stale parse.
+const parsedCandidateNames = new Map();
+const parseCandidate = (candidate) => {
+  const name = String(candidate?.name ?? "");
+  let parsed = parsedCandidateNames.get(name);
+  if (parsed === undefined) {
+    parsed = parseCpuName(name);
+    parsedCandidateNames.set(name, parsed);
+  }
+  return parsed;
+};
+
 export const rankCandidates = (query, candidates) => {
   const wanted = parseCpuName(query);
   if (wanted.model === null) return [];
   return candidates
-    .map((candidate) => ({ candidate, parsed: parseCpuName(candidate.name) }))
+    .map((candidate) => ({ candidate, parsed: parseCandidate(candidate) }))
     .filter(
       ({ parsed }) =>
         parsed.model !== null &&
