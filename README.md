@@ -10,8 +10,8 @@ Hardware spec cards for [degoog](https://github.com/degoog-org/degoog). CPUs fir
 
 ## Where the data comes from
 
-1. **Online first**: Wikipedia's processor list pages (Intel Core desktop and AMD Ryzen).
-2. **Local copy as a fallback**: when an online source does not know the model, fails, or does not answer within 10 seconds, the card uses `data/cpu-db.json`. It contains the same Core/Ryzen tables plus 1,309 Intel Xeon models, from Pentium II Xeon to Xeon 6+. The card then says "Local copy" with its date.
+1. **Online first**: Wikipedia's processor list pages (Intel Core desktop and AMD Ryzen desktop/mobile).
+2. **Local copy as a fallback**: when an online source does not know the model, fails, or does not answer within 10 seconds, the card uses `data/cpu-db.json`. It contains the same Core/Ryzen tables (desktop and mobile) plus 1,309 Intel Xeon models, from Pentium II Xeon to Xeon 6+. The card then says "Local copy" with its date.
 
 Wikipedia content and the local copy are licensed under CC BY-SA 4.0. Every card links to its source page.
 

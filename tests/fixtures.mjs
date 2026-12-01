@@ -30,3 +30,25 @@ export const AMD_PAGE = `<div class="mw-parser-output">
 <tr><th>Base</th><th>Boost</th></tr>
 <tr><th>Ryzen 7</th><th>7800X3D</th><td>8 (16)</td><td>4.2</td><td>5.0</td><td>96 MB</td><td>1 × CCD</td><td>1 × 8</td><td>120 W</td><td>—N/a</td><td>Apr 6, 2023</td><td>US $449</td></tr>
 </table></div>`;
+
+const AMD_MOBILE_HEADERS = `
+<tr><th colspan="2" rowspan="2">Branding and model</th><th rowspan="2">CPU cores<br>(threads)</th><th colspan="3">CPU clock rate (GHz)</th><th rowspan="2">L3 cache<br>(total)</th><th rowspan="2">Core<br>config</th><th rowspan="2">GPU<br>Model</th><th rowspan="2">GPU<br>Clock (GHz)</th><th rowspan="2">GPU config</th><th rowspan="2">TDP</th><th rowspan="2">Release<br>date</th></tr>
+<tr><th>Base</th><th>Boost (Single Core)</th><th>Boost (All Core)</th></tr>`;
+
+export const AMD_MOBILE_PAGE = `<div class="mw-parser-output">
+<h2 id="Mobile_processors">Mobile processors</h2>
+<h3 id="Ryzen_5000_series_2">Ryzen 5000 series</h3>
+<h4 id="Cezanne_and_Barceló_(Zen_3/GCN5_based)">Cezanne and Barceló (Zen 3/GCN5 based)</h4>
+<table class="wikitable">${AMD_MOBILE_HEADERS}
+<tr><th>Ryzen 7</th><th>5800H</th><td>8 (16)</td><td>3.2</td><td>4.4</td><td>—N/a</td><td>16 MB</td><td>1 × 8</td><td>Radeon Graphics</td><td>2.0</td><td>512:32:8 8 CUs</td><td>35–54 W</td><td>Jan 12, 2021</td></tr>
+<tr><th>Ryzen 9</th><th>5900HX</th><td>8 (16)</td><td>3.3</td><td>4.6</td><td>—N/a</td><td>16 MB</td><td>1 × 8</td><td>Radeon Graphics</td><td>2.1</td><td>512:32:8 8 CUs</td><td>35–54 W</td><td>Jan 12, 2021</td></tr>
+</table>
+<h3 id="Ryzen_7000_series_2">Ryzen 7000 series</h3>
+<h4 id="Rembrandt-R_(7035_series,_Zen_3+/RDNA2_based)">Rembrandt-R (7035 series, Zen 3+/RDNA2 based)</h4>
+<table class="wikitable">${AMD_MOBILE_HEADERS}
+<tr><th>Ryzen 7</th><th>7735HS</th><td>8 (16)</td><td>3.2</td><td>4.75</td><td>—N/a</td><td>16 MB</td><td>1 × 8</td><td>Radeon 680M</td><td>2.2</td><td>768:48:12 12 CUs</td><td>35–54 W</td><td>April 30, 2023</td></tr>
+</table>
+<h4 id="Barcelo-R_(7030_series,_Zen_3/GCN5_based)">Barcelo-R (7030 series, Zen 3/GCN5 based)</h4>
+<table class="wikitable">${AMD_MOBILE_HEADERS}
+<tr><th>Ryzen 7</th><th>(PRO) 7730U</th><td>8 (16)</td><td>2.0</td><td>4.5</td><td>—N/a</td><td>16 MB</td><td>1 × 8</td><td>Radeon Graphics</td><td>2.0</td><td>512:32:8 8 CUs</td><td>15 W</td><td>January 4, 2023</td></tr>
+</table></div>`;

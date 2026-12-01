@@ -123,6 +123,46 @@ test("a bare model number matches every family", () => {
   assert.equal(rankCandidates("13700", CANDIDATES)[0].name, "Core i7-13700");
 });
 
+test("a bare Ryzen family matches every Ryzen tier", () => {
+  const tiers = [
+    { name: "AMD Ryzen 3 5800H" },
+    { name: "AMD Ryzen 5 5800H" },
+    { name: "AMD Ryzen 7 5800H" },
+    { name: "AMD Ryzen 9 5800H" },
+  ];
+  assert.deepEqual(
+    rankCandidates("Ryzen 5800H", tiers).map((cpu) => cpu.name).sort(),
+    [
+      "AMD Ryzen 3 5800H",
+      "AMD Ryzen 5 5800H",
+      "AMD Ryzen 7 5800H",
+      "AMD Ryzen 9 5800H",
+    ],
+  );
+  assert.deepEqual(
+    rankCandidates("Ryzen 7 5800H", tiers).map((cpu) => cpu.name),
+    ["AMD Ryzen 7 5800H"],
+  );
+});
+
+test("finds the right Ryzen mobile CPU", () => {
+  const mobile = [
+    { name: "AMD Ryzen 7 5800H" },
+    { name: "AMD Ryzen 7 5800HS" },
+    { name: "AMD Ryzen 9 5900HX" },
+    { name: "AMD Ryzen 7 7800X3D" },
+    { name: "AMD Ryzen 9 7900X3D" },
+  ];
+  for (const query of ["Ryzen 5800H", "AMD Ryzen 5800H", "Ryzen 7 5800H"]) {
+    assert.equal(rankCandidates(query, mobile)[0].name, "AMD Ryzen 7 5800H", query);
+  }
+  assert.equal(rankCandidates("Ryzen 9 5900HX", mobile)[0].name, "AMD Ryzen 9 5900HX");
+  assert.deepEqual(
+    rankCandidates("Ryzen 7 7800X3D", mobile).map((cpu) => cpu.name),
+    ["AMD Ryzen 7 7800X3D"],
+  );
+});
+
 test("returns nothing without a model number", () => {
   assert.deepEqual(rankCandidates("i7", CANDIDATES), []);
 });

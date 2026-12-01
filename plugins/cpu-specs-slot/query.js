@@ -66,6 +66,11 @@ export const looksLikeCpu = (query) => {
 
 const suffixRank = (model, wanted) => (model === wanted ? 0 : 1 + model.length - wanted.length);
 
+const RYZEN_SUBFAMILY_RE = /^ryzen [3579]$/;
+const familyMatches = (wantedFamily, candidateFamily) =>
+  wantedFamily === candidateFamily ||
+  (wantedFamily === "ryzen" && RYZEN_SUBFAMILY_RE.test(candidateFamily));
+
 export const rankCandidates = (query, candidates) => {
   const wanted = parseCpuName(query);
   if (wanted.model === null) return [];
@@ -75,7 +80,7 @@ export const rankCandidates = (query, candidates) => {
       ({ parsed }) =>
         parsed.model !== null &&
         (parsed.model.startsWith(wanted.model) || parsed.model.endsWith(`-${wanted.model}`)) &&
-        (wanted.family === null || parsed.family === wanted.family),
+        (wanted.family === null || familyMatches(wanted.family, parsed.family)),
     )
     .sort(
       (a, b) =>

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createCache } from "../shared/cache.js";
 import { lookupWikipediaCpu, parseCpuPage, sourceFor, SOURCES } from "../shared/wikipedia-cpu.js";
-import { AMD_PAGE, INTEL_PAGE } from "./fixtures.mjs";
+import { AMD_MOBILE_PAGE, AMD_PAGE, INTEL_PAGE } from "./fixtures.mjs";
 
 const fakeFetch = (text) => {
   const calls = [];
@@ -78,6 +78,53 @@ test("reads AMD rows with their own column order in each series", () => {
   assert.equal(zen4.process, "TSMC N5");
   assert.equal(zen4.launched, "Apr 6, 2023");
   assert.equal(zen4.igpu, null);
+});
+
+test("reads AMD mobile rows, using the model column and the section architecture", () => {
+  const records = parseCpuPage(AMD_MOBILE_PAGE, SOURCES.amd);
+  const cpu = byName(records, "AMD Ryzen 7 5800H");
+  assert.equal(cpu.cores, 8);
+  assert.equal(cpu.threads, 16);
+  assert.equal(cpu.baseClock, "3.2 GHz");
+  assert.equal(cpu.boostClock, "4.4 GHz");
+  assert.equal(cpu.l3, "16 MB");
+  assert.equal(cpu.tdp, "54 W");
+  assert.equal(cpu.launched, "Jan 12, 2021");
+  assert.equal(cpu.igpu, "Radeon Graphics");
+  assert.equal(cpu.architecture, "Zen 3");
+  assert.equal(cpu.socket, null);
+  assert.equal(cpu.process, null);
+  assert.ok(cpu.url.endsWith("#Cezanne_and_Barcel%C3%B3_(Zen_3%2FGCN5_based)"));
+
+  const hx = byName(records, "AMD Ryzen 9 5900HX");
+  assert.equal(hx.cores, 8);
+  assert.equal(hx.boostClock, "4.6 GHz");
+  assert.equal(hx.architecture, "Zen 3");
+
+  // The GPU model column must never become the CPU model.
+  assert.deepEqual(
+    records.filter((record) => /Radeon|Graphics/.test(record.name)),
+    [],
+  );
+});
+
+test("a mobile generation can mix architectures, so the section wins over the series map", () => {
+  const cpu = byName(parseCpuPage(AMD_MOBILE_PAGE, SOURCES.amd), "AMD Ryzen 7 7735HS");
+  assert.equal(cpu.architecture, "Zen 3+");
+  assert.equal(cpu.socket, null);
+  assert.equal(cpu.process, null);
+});
+
+test("a mobile PRO model is found without the PRO qualifier", async () => {
+  const { doFetch } = fakeFetch(AMD_MOBILE_PAGE);
+  const result = await lookupWikipediaCpu("Ryzen 7 7730U", {
+    doFetch,
+    cache: createCache(),
+    inflight: new Map(),
+  });
+  assert.equal(result.status, "found");
+  assert.equal(result.cpu.name, "AMD Ryzen 7 PRO 7730U");
+  assert.equal(result.cpu.architecture, "Zen 3");
 });
 
 test("routes queries to the right list page", () => {

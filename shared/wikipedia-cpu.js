@@ -34,6 +34,28 @@ const AMD_SERIES = {
 
 const NO_DETAILS = { architecture: null, socket: null, process: null };
 
+const MOBILE_SECTION = "Mobile_processors";
+
+// AMD mobile tables name their architecture in the section heading
+// (for example "Cezanne and Barceló (Zen 3/GCN5 based)"), while one
+// generation can mix several architectures. Read it from there instead of
+// reusing the desktop series map.
+const architectureOf = (section) => {
+  if (!section) return null;
+  const text = section.replace(/_/g, " ");
+  const zen = text.match(/\bZen\s*(\d+)(\s*\+)?/i);
+  if (zen) return `Zen ${zen[1]}${zen[2] ? "+" : ""}`;
+  if (/\bZen\s*\+/i.test(text)) return "Zen+";
+  if (/\bZen\b/i.test(text)) return "Zen";
+  return null;
+};
+
+const amdDetails = (model, section, mobile) => {
+  if (mobile) return { architecture: architectureOf(section), socket: null, process: null };
+  const generation = Math.floor((parseInteger(model) ?? 0) / 1000);
+  return AMD_SERIES[generation] ?? NO_DETAILS;
+};
+
 export const sourceFor = (query) => {
   const { family, model } = parseCpuName(query);
   if (model === null) return null;
@@ -55,7 +77,13 @@ const labelIndex = (labels, test, last = false) => {
 };
 
 const columnsOf = (labels) => ({
-  model: labelIndex(labels, (l) => l.includes("model") && !l.includes("integrated gpu"), true),
+  // "Model" alone, or the model half of a merged "Branding and model" header.
+  // Never the GPU model column, which the AMD mobile tables also call "GPU model".
+  model: labelIndex(
+    labels,
+    (l) => l.includes("branding and model") || (/^model\b/.test(l) && !/\bgpu\b/.test(l)),
+    true,
+  ),
   pCores: labelIndex(labels, (l) => l.includes("p-core") && l.includes("cores")),
   eCores: labelIndex(labels, (l) => l.includes("e-core") && l.includes("cores")),
   coresThreads: labelIndex(
@@ -72,7 +100,10 @@ const columnsOf = (labels) => ({
   tdp: labelIndex(labels, (l) => l.includes("tdp") && !l.includes("turbo")),
   tdpMax: labelIndex(labels, (l) => l.includes("tdp") && l.includes("turbo")),
   release: labelIndex(labels, (l) => l.includes("release")),
-  igpu: labelIndex(labels, (l) => l.includes("integrated gpu") && l.includes("model")),
+  igpu: labelIndex(
+    labels,
+    (l) => (l.includes("integrated gpu") && l.includes("model")) || l.startsWith("gpu model"),
+  ),
 });
 
 const isSkuTable = (columns) =>
@@ -114,23 +145,29 @@ const pairLabel = (p, e) => (p && e ? `${p} (P) / ${e} (E)` : p);
 const sectionIdOf = ($, element) =>
   $(element).attr("id") ?? $(element).find("[id]").first().attr("id") ?? null;
 
-const skuRecord = (row, columns, source, section) => {
+const skuRecord = (row, columns, source, section, mobile = false) => {
   const text = (index) => (index >= 0 && row[index] ? row[index].text : "");
   const branding = text(0);
   const model = text(columns.model).replace(/\s+/g, "");
   if (!model || isMissing(model) || !isBrandingOf(source, branding)) return null;
+  // Mobile tables fold the PRO variant into the model cell ("(PRO) 7730U").
+  // Keep a space so the record name parses back into family + model.
+  const shownModel = mobile
+    ? model.replace(/^\(PRO\)/i, "PRO ").replace(/^PRO(?=\d)/i, "PRO ")
+    : model;
   const main = parseCoresThreads(text(columns.pCores >= 0 ? columns.pCores : columns.coresThreads));
   if (!main) return null;
   const extra = columns.eCores >= 0 ? parseCoresThreads(text(columns.eCores)) : null;
   const hybrid = extra !== null;
   const clock = (index) => (index >= 0 ? parseGHz(text(index)) : null);
-  const generation = Math.floor((parseInteger(model) ?? 0) / 1000);
   const details =
-    (source.vendor === "intel" ? INTEL_GENERATIONS : AMD_SERIES)[generation] ?? NO_DETAILS;
+    source.vendor === "intel"
+      ? (INTEL_GENERATIONS[Math.floor((parseInteger(model) ?? 0) / 1000)] ?? NO_DETAILS)
+      : amdDetails(model, section, mobile);
   const launched = text(columns.release);
   const igpu = text(columns.igpu);
   return {
-    name: `${source.brand} ${branding}${source.vendor === "intel" ? "-" : " "}${model}`,
+    name: `${source.brand} ${branding}${source.vendor === "intel" ? "-" : " "}${shownModel}`,
     url: wikiPageUrl(source.title, section),
     cores: hybrid ? main.cores + extra.cores : main.cores,
     pCores: hybrid ? main.cores : null,
@@ -157,9 +194,14 @@ export const parseCpuPage = (html, source) => {
   const $ = cheerio.load(html);
   const records = [];
   let section = "";
+  let topSection = "";
   $("h2, h3, h4, table").each((_, element) => {
     if (element.name !== "table") {
-      section = sectionIdOf($, element) ?? section;
+      const id = sectionIdOf($, element);
+      if (id !== null) {
+        section = id;
+        if (element.name === "h2") topSection = id;
+      }
       return;
     }
     const grid = expandTable($, element);
@@ -167,8 +209,9 @@ export const parseCpuPage = (html, source) => {
     if (headers.length === 0) return;
     const columns = columnsOf(labelsOf(headers));
     if (!isSkuTable(columns)) return;
+    const mobile = source.vendor === "amd" && topSection === MOBILE_SECTION;
     for (const row of grid.slice(headers.length)) {
-      const record = skuRecord(row, columns, source, section);
+      const record = skuRecord(row, columns, source, section, mobile);
       if (record) records.push(record);
     }
   });
