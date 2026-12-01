@@ -5,6 +5,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-01
+
+### Added
+
+- AMD Ryzen mobile processors from the `Mobile processors` tables of English Wikipedia: **144 records**, from Ryzen 5000 H/HX/U through Ryzen 9000 HX. Mobile architecture comes from the section heading, and the integrated GPU is included.
+- Bare modern Intel model detection: `13700`, `12700`, `14700`, `14900`, `12400`, `13600` and similar five-digit desktop SKUs now trigger the automatic card without a suffix.
+- Base Ryzen family matching: `Ryzen 5800H` and `AMD Ryzen 5800H` now resolve to `AMD Ryzen 7 5800H`; `Ryzen 7` remains limited to Ryzen 7.
+
+### Changed
+
+- Local copy grows from 1,897 to **2,018 processors** (416 Intel Core desktop, 293 AMD Ryzen desktop and mobile, 1,309 Intel Xeon).
+- README and AGENTS now document AMD mobile coverage and its remaining gaps (Ryzen AI, handheld Z1/Z2).
+
+### Fixed
+
+- AMD mobile tables no longer use the `GPU model` column as the CPU model. This removes 37 bogus records and restores 14 desktop APU records that were previously discarded.
+- Mobile Ryzen `socket` and `process` stay empty instead of borrowing incorrect desktop values.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
